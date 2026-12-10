@@ -1,0 +1,107 @@
+html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уроки 6В</title>
+<style>
+body { font-family: sans-serif; text-align: center; padding: 30px 15px; background: #1e1e1e; color: white; margin: 0; }
+.time { font-size: 50px; font-weight: bold; margin: 10px 0; }
+.lesson { font-size: 28px; color: #4fc3f7; margin-top: 15px; font-weight: bold; }
+.next { font-size: 18px; color: #aaa; margin-top: 20px; }
+.day { font-size: 20px; color: #81c784; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="day" id="day">Загрузка...</div>
+<div class="time" id="time">--:--</div>
+<div class="lesson" id="lesson">Загрузка...</div>
+<div class="next" id="next"></div>
+<script>
+const schedule = {
+  1: [
+    { start: "08:30", end: "09:10", name: "Татарский / Английский" },
+    { start: "09:20", end: "10:00", name: "Математика" },
+    { start: "10:15", end: "10:55", name: "Русский язык" },
+    { start: "11:15", end: "11:55", name: "Труд" },
+    { start: "12:15", end: "12:55", name: "Русский язык" },
+    { start: "13:05", end: "13:45", name: "История" }
+  ],
+  2: [
+    { start: "08:30", end: "09:10", name: "Труд" },
+    { start: "09:20", end: "10:00", name: "Татарский / Английский" },
+    { start: "10:15", end: "10:55", name: "Литература" },
+    { start: "11:15", end: "11:55", name: "Математика" },
+    { start: "12:15", end: "12:55", name: "Русский язык" }
+  ],
+  3: [
+    { start: "08:30", end: "09:10", name: "Английский / Родной" },
+    { start: "09:20", end: "10:00", name: "Математика" },
+    { start: "10:15", end: "10:55", name: "Русский язык" },
+    { start: "11:15", end: "11:55", name: "История" },
+    { start: "12:15", end: "12:55", name: "Русский язык" },
+    { start: "13:05", end: "13:45", name: "Литература" }
+  ],
+  4: [
+    { start: "08:30", end: "09:10", name: "Биология" },
+    { start: "09:20", end: "10:00", name: "Английский / Родной" },
+    { start: "10:15", end: "10:55", name: "Математика" },
+    { start: "11:15", end: "11:55", name: "Математика" },
+    { start: "12:15", end: "12:55", name: "Русский язык" },
+    { start: "13:05", end: "13:45", name: "Татарский / Английский" }
+  ],
+  5: [
+    { start: "08:30", end: "09:10", name: "История" },
+    { start: "09:20", end: "10:00", name: "Математика" },
+    { start: "10:15", end: "10:55", name: "Физкультура" },
+    { start: "11:15", end: "11:55", name: "Английский / Родная лит-ра" },
+    { start: "12:15", end: "12:55", name: "Русский язык" }
+  ],
+  6: [
+    { start: "08:30", end: "09:10", name: "Русский язык" },
+    { start: "09:20", end: "10:00", name: "Литература" },
+    { start: "10:15", end: "10:55", name: "ИЗО" },
+    { start: "11:15", end: "11:55", name: "География" },
+    { start: "12:15", end: "12:55", name: "Физкультура" }
+  ]
+};
+const daysNames = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+function update() {
+  const now = new Date();
+  const dayIndex = now.getDay();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const cur = hh + ':' + mm;
+  document.getElementById('day').textContent = daysNames[dayIndex];
+  document.getElementById('time').textContent = cur;
+  const todaySchedule = schedule[dayIndex];
+  if (!todaySchedule) {
+    document.getElementById('lesson').textContent = "Выходной! 🎉";
+    document.getElementById('next').textContent = "";
+    return;
+  }
+  let current = 'Уроков нет';
+  let next = '';
+  let foundCurrent = false;
+  for (let i = 0; i < todaySchedule.length; i++) {
+    const l = todaySchedule[i];
+    if (cur >= l.start && cur < l.end) {
+      current = l.name;
+      next = 'Звонок в ' + l.end;
+      foundCurrent = true;
+      break;
+    }
+    if (cur < l.start && !next && !foundCurrent) {
+      next = 'Следующий: ' + l.name + ' в ' + l.start;
+    }
+  }
+  if (!foundCurrent && cur >= todaySchedule[todaySchedule.length - 1].end) {
+    next = "Уроки на сегодня закончились!";
+  }
+  document.getElementById('lesson').textContent = current;
+  document.getElementById('next').textContent = next;
+}
+setInterval(update, 1000);
+update();
+</script>
+</body>
+</html>
