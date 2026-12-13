@@ -5,7 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Черный фон */
+  body {
+    margin: 0;
+    padding: 10px; /* Небольшой отступ, чтобы не прилипало к краям */
+    background-color: #000000; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Убрали display: flex и height: 100vh, чтобы виджет не центрировал пустоту */
+  }
+
+  .widget-card {
+    background: linear-gradient(145deg, #222222, #111111);
+    border-radius: 35px;
+    padding: 20px;
+    width: 100%; /* Тянется на всю ширину виджета */
+    box-sizing: border-box;
+    border: 1px solid #333;
+  }
+  
+  /* Остальные стили остаются без изменений */
+  .top-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a0a0a0;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .main-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+  .emoji {
+    font-size: 42px;
+    line-height: 1;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
+  }
+  .subject {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+  }
+  .info {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+  .next-row {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .next-label {
+    color: #888;
+  }
+</style>
+</head>
   body {
     margin: 0;
     background-color: #000000; 
@@ -54,37 +118,7 @@
 
   .subject {
     font-size: 38px;
-    font-weight: 900;
-    color: #ffffff;
-    letter-spacing: -0.5px;
-    line-height: 1.1;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.6); /* Тень для текста */
-  }
-
-  /* День и время */
-  .info {
-    font-size: 19px;
-    font-weight: 600;
-    color: #e0e0e0;
-    margin-bottom: 25px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-  }
-
-  /* Нижняя строка "Далее" */
-  .next-row {
-    font-size: 17px;
-    font-weight: 600;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .next-label {
-    color: #888;
-  }
-</style>
-</head>
+    font-weight: 
 <body>
 <div class="widget-card">
   <div class="top-label">
