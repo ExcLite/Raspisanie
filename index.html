@@ -5,58 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
+  /* Убираем ВСЕ отступы у страницы */
   body {
     margin: 0;
-    padding: 10px; /* Небольшой отступ, чтобы не прилипало к краям */
+    padding: 0; 
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    /* Убрали display: flex и height: 100vh, чтобы виджет не центрировал пустоту */
   }
 
+  /* Карточка виджета прижата к верху */
   .widget-card {
     background: linear-gradient(145deg, #222222, #111111);
-    border-radius: 35px;
-    padding: 20px;
-    width: 100%; /* Тянется на всю ширину виджета */
+    border-radius: 0 0 35px 35px; /* Скругления только снизу! */
+    padding: 15px 20px 20px 20px; /* Уменьшили отступ сверху */
+    width: 100%;
     box-sizing: border-box;
-    border: 1px solid #333;
+    border-bottom: 1px solid #333;
   }
-  
-  /* Остальные стили остаются без изменений */
+
   .top-label {
     font-size: 14px;
     font-weight: 600;
     color: #a0a0a0;
-    margin-bottom: 10px;
+    margin-bottom: 8px; /* Чуть ближе к тексту */
     display: flex;
     justify-content: space-between;
   }
+
   .main-row {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 5px;
   }
+
   .emoji {
-    font-size: 42px;
+    font-size: 44px;
     line-height: 1;
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
+
   .subject {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: -0.5px;
     line-height: 1.1;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
   }
+
   .info {
     font-size: 16px;
     font-weight: 600;
     color: #e0e0e0;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
   }
+
   .next-row {
     font-size: 15px;
     font-weight: 600;
@@ -65,60 +70,12 @@
     align-items: center;
     gap: 5px;
   }
+
   .next-label {
     color: #888;
   }
 </style>
 </head>
-  body {
-    margin: 0;
-    background-color: #000000; 
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-  }
-
-  /* Карточка виджета */
-  .widget-card {
-    background: linear-gradient(145deg, #222222, #111111); /* Легкий градиент как на фото */
-    border-radius: 35px;
-    padding: 25px;
-    width: 85%;
-    max-width: 360px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
-    box-sizing: border-box;
-    border: 1px solid #333;
-  }
-
-  /* Верхняя строка (каб. 214 | урок 1) */
-  .top-label {
-    font-size: 16px;
-    font-weight: 600;
-    color: #a0a0a0;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  /* Эмодзи и название */
-  .main-row {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 10px;
-  }
-
-  .emoji {
-    font-size: 48px;
-    line-height: 1;
-    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5)); /* Тень для эмодзи */
-  }
-
-  .subject {
-    font-size: 38px;
-    font-weight: 
 <body>
 <div class="widget-card">
   <div class="top-label">
@@ -137,7 +94,7 @@
 </div>
 
 <script>
-// Твое расписание С КАБИНЕТАМИ (как на сайте школы)
+// Твое расписание С КАБИНЕТАМИ
 const schedule = {
   1: [
     { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Англ/Тат", room: "301/202" },
@@ -214,7 +171,6 @@ function update() {
   let displayIndex = -1;
   let nextLesson = null;
 
-  // Ищем текущий или следующий урок
   for (let i = 0; i < todaySchedule.length; i++) {
     const l = todaySchedule[i];
     if (cur >= l.start && cur < l.end) {
@@ -231,7 +187,6 @@ function update() {
     }
   }
 
-  // Если уроки кончились
   if (!displayLesson) {
     document.getElementById('room-label').textContent = "Уроки закончились";
     document.getElementById('lesson-label').textContent = "";
@@ -242,14 +197,12 @@ function update() {
     return;
   }
 
-  // Вывод данных текущего/следующего урока
   document.getElementById('room-label').textContent = `каб. ${displayLesson.room}`;
   document.getElementById('lesson-label').textContent = `урок ${displayIndex + 1}`;
   document.getElementById('emoji').textContent = displayLesson.emoji;
   document.getElementById('subject').textContent = displayLesson.name;
   document.getElementById('info').textContent = `${dayName}, начало в ${displayLesson.start}`;
 
-  // Блок "Далее"
   if (nextLesson) {
     document.getElementById('next').innerHTML = `${nextLesson.emoji} ${nextLesson.name} (${nextLesson.room})`;
   } else {
