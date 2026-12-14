@@ -5,111 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Убираем прокрутку и отступы */
+  /* Настройки для 4x2 (широкий и низкий) */
   body {
     margin: 0;
     padding: 0; 
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow: hidden; /* Запрещаем скролл */
     height: 100vh;
     display: flex;
-    flex-direction: column;
+    align-items: center; /* Центрируем по вертикали */
+    justify-content: center; /* Центрируем по горизонтали */
+    overflow: hidden;
   }
 
-  /* Карточка прижата к верху, занимает всю высоту виджета */
+  /* Карточка виджета */
   .widget-card {
-    background: linear-gradient(145deg, #222222, #111111);
-    border-radius: 0 0 25px 25px; 
-    padding: 10px 15px 12px 15px; /* Уменьшили отступы для формата 4x2 */
+    background: linear-gradient(145deg, #1c1c1e, #111111);
+    border-radius: 28px; /* Скругления для красоты */
+    padding: 15px 20px;
     width: 100%;
     height: 100%;
     box-sizing: border-box;
-    border-bottom: 1px solid #333;
     display: flex;
-    flex-direction: column;
+    flex-direction: row; /* Горизонтальное расположение */
     justify-content: space-between;
+    align-items: center;
+    border: 1px solid #333;
   }
 
-  /* Верхняя строка (каб. 214 | урок 1) */
-  .top-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #a0a0a0;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  /* Эмодзи и название */
-  .main-row {
+  /* Левая часть (Текущий урок) */
+  .current-lesson {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 2px 0;
+    gap: 15px;
   }
 
   .emoji {
-    font-size: 34px; /* Уменьшили под 4x2 */
+    font-size: 42px;
     line-height: 1;
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
 
+  .lesson-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .subject {
-    font-size: 28px; /* Уменьшили под 4x2 */
+    font-size: 26px;
     font-weight: 900;
     color: #ffffff;
-    letter-spacing: -0.5px;
     line-height: 1.1;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
   }
 
-  /* День и время */
-  .info {
+  .details {
     font-size: 13px;
     font-weight: 600;
-    color: #e0e0e0;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    color: #a0a0a0;
   }
 
-  /* Нижняя строка "Далее" */
-  .next-row {
-    font-size: 13px;
-    font-weight: 600;
-    color: #ffffff;
+  /* Правая часть (Далее) */
+  .next-lesson {
     display: flex;
-    align-items: center;
-    gap: 5px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 5px;
+    flex-direction: column;
+    align-items: flex-end; /* Прижимаем вправо */
+    justify-content: center;
+    text-align: right;
+    border-left: 1px solid rgba(255,255,255,0.1);
+    padding-left: 15px;
+    height: 80%;
   }
 
   .next-label {
+    font-size: 11px;
+    font-weight: 700;
     color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .next-subject {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .next-room {
+    font-size: 12px;
+    color: #a0a0a0;
+    margin-top: 2px;
   }
 </style>
 </head>
 <body>
 <div class="widget-card">
-  <div class="top-label">
-    <span id="room-label">каб. ---</span>
-    <span id="lesson-label">урок -</span>
-  </div>
-  
-  <div class="main-row">
+  <!-- Левая часть: Что сейчас -->
+  <div class="current-lesson">
     <div class="emoji" id="emoji">⏳</div>
-    <div class="subject" id="subject">Загрузка</div>
+    <div class="lesson-info">
+      <div class="subject" id="subject">Загрузка</div>
+      <div class="details" id="details"></div>
+    </div>
   </div>
-  
-  <div class="info" id="info"></div>
-  
-  <div class="next-row" id="next-row">
-    <span class="next-label">Далее:</span>
-    <span id="next">...</span>
+
+  <!-- Правая часть: Что дальше -->
+  <div class="next-lesson" id="next-block">
+    <div class="next-label">Далее</div>
+    <div class="next-subject" id="next-subject">...</div>
+    <div class="next-room" id="next-room"></div>
   </div>
 </div>
 
 <script>
-// Твое НОВОЕ расписание (с отменами и актуальными уроками)
+// Твое актуальное расписание
 const schedule = {
   1: [
     { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Тат/Англ", room: "202/301" },
@@ -170,17 +182,16 @@ function update() {
   const todaySchedule = schedule[dayIndex];
   const dayName = daysNames[dayIndex];
 
+  const nextBlock = document.getElementById('next-block');
+  const details = document.getElementById('details');
+
   if (!todaySchedule) {
-    document.getElementById('room-label').textContent = "Выходной";
-    document.getElementById('lesson-label').textContent = "";
     document.getElementById('emoji').textContent = "🎉";
     document.getElementById('subject').textContent = "Отдых";
-    document.getElementById('info').textContent = "Сегодня нет уроков";
-    document.getElementById('next-row').style.display = "none";
+    details.textContent = "Выходной!";
+    nextBlock.style.display = "none";
     return;
   }
-
-  document.getElementById('next-row').style.display = "flex";
 
   let displayLesson = null;
   let displayIndex = -1;
@@ -203,25 +214,25 @@ function update() {
   }
 
   if (!displayLesson) {
-    document.getElementById('room-label').textContent = "Уроки закончились";
-    document.getElementById('lesson-label').textContent = "";
     document.getElementById('emoji').textContent = "🏠";
     document.getElementById('subject').textContent = "Домой!";
-    document.getElementById('info').textContent = dayName;
-    document.getElementById('next-row').style.display = "none";
+    details.textContent = "Уроки закончились";
+    nextBlock.style.display = "none";
     return;
   }
 
-  document.getElementById('room-label').textContent = `каб. ${displayLesson.room}`;
-  document.getElementById('lesson-label').textContent = `урок ${displayIndex + 1}`;
+  // Заполняем текущий урок
   document.getElementById('emoji').textContent = displayLesson.emoji;
   document.getElementById('subject').textContent = displayLesson.name;
-  document.getElementById('info').textContent = `${dayName}, начало в ${displayLesson.start}`;
+  details.textContent = `каб. ${displayLesson.room} • урок ${displayIndex + 1}`;
 
+  // Заполняем блок "Далее"
   if (nextLesson) {
-    document.getElementById('next').innerHTML = `${nextLesson.emoji} ${nextLesson.name} (${nextLesson.room})`;
+    nextBlock.style.display = "flex";
+    document.getElementById('next-subject').textContent = nextLesson.name;
+    document.getElementById('next-room').textContent = `каб. ${nextLesson.room}`;
   } else {
-    document.getElementById('next-row').style.display = "none"; 
+    nextBlock.style.display = "none"; // Скрываем, если это последний урок
   }
 }
 
