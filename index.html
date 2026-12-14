@@ -5,26 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Настройки для 4x2 (широкий и низкий) */
+  /* Убираем центрирование и отступы */
   body {
     margin: 0;
     padding: 0; 
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    height: 100vh;
-    display: flex;
-    align-items: center; /* Центрируем по вертикали */
-    justify-content: center; /* Центрируем по горизонтали */
     overflow: hidden;
   }
 
-  /* Карточка виджета */
+  /* Карточка теперь занимает ровно тот размер, который ей дали */
   .widget-card {
     background: linear-gradient(145deg, #1c1c1e, #111111);
-    border-radius: 28px; /* Скругления для красоты */
-    padding: 15px 20px;
+    border-radius: 24px; 
+    padding: 12px 16px;
     width: 100%;
-    height: 100%;
+    height: 100vh; /* Растягиваем на весь виджет */
     box-sizing: border-box;
     display: flex;
     flex-direction: row; /* Горизонтальное расположение */
@@ -37,11 +33,11 @@
   .current-lesson {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
   }
 
   .emoji {
-    font-size: 42px;
+    font-size: 38px;
     line-height: 1;
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
@@ -53,7 +49,7 @@
   }
 
   .subject {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 900;
     color: #ffffff;
     line-height: 1.1;
@@ -62,7 +58,7 @@
   }
 
   .details {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     color: #a0a0a0;
   }
@@ -71,31 +67,31 @@
   .next-lesson {
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* Прижимаем вправо */
+    align-items: flex-end; 
     justify-content: center;
     text-align: right;
     border-left: 1px solid rgba(255,255,255,0.1);
-    padding-left: 15px;
-    height: 80%;
+    padding-left: 12px;
+    height: 70%;
   }
 
   .next-label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     color: #888;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
 
   .next-subject {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #ffffff;
   }
 
   .next-room {
-    font-size: 12px;
+    font-size: 11px;
     color: #a0a0a0;
     margin-top: 2px;
   }
@@ -180,8 +176,6 @@ function update() {
   const cur = hh + ':' + mm;
 
   const todaySchedule = schedule[dayIndex];
-  const dayName = daysNames[dayIndex];
-
   const nextBlock = document.getElementById('next-block');
   const details = document.getElementById('details');
 
@@ -221,18 +215,16 @@ function update() {
     return;
   }
 
-  // Заполняем текущий урок
   document.getElementById('emoji').textContent = displayLesson.emoji;
   document.getElementById('subject').textContent = displayLesson.name;
   details.textContent = `каб. ${displayLesson.room} • урок ${displayIndex + 1}`;
 
-  // Заполняем блок "Далее"
   if (nextLesson) {
     nextBlock.style.display = "flex";
     document.getElementById('next-subject').textContent = nextLesson.name;
     document.getElementById('next-room').textContent = `каб. ${nextLesson.room}`;
   } else {
-    nextBlock.style.display = "none"; // Скрываем, если это последний урок
+    nextBlock.style.display = "none";
   }
 }
 
