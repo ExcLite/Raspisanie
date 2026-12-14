@@ -5,31 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Убираем центрирование и отступы */
   body {
     margin: 0;
     padding: 0; 
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow: hidden;
   }
 
-  /* Карточка теперь занимает ровно тот размер, который ей дали */
+  /* Карточка теперь просто блок, который легко поймать рамкой */
   .widget-card {
-    background: linear-gradient(145deg, #1c1c1e, #111111);
-    border-radius: 24px; 
-    padding: 12px 16px;
+    background: #1c1c1e;
+    padding: 15px 20px;
     width: 100%;
-    height: 100vh; /* Растягиваем на весь виджет */
     box-sizing: border-box;
     display: flex;
-    flex-direction: row; /* Горизонтальное расположение */
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #333;
+    border-bottom: 2px solid #333;
   }
 
-  /* Левая часть (Текущий урок) */
   .current-lesson {
     display: flex;
     align-items: center;
@@ -37,42 +32,35 @@
   }
 
   .emoji {
-    font-size: 38px;
+    font-size: 40px;
     line-height: 1;
-    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
 
   .lesson-info {
     display: flex;
     flex-direction: column;
-    justify-content: center;
   }
 
   .subject {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 900;
     color: #ffffff;
     line-height: 1.1;
-    margin-bottom: 4px;
-    letter-spacing: -0.5px;
   }
 
   .details {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: #a0a0a0;
+    margin-top: 2px;
   }
 
-  /* Правая часть (Далее) */
   .next-lesson {
     display: flex;
     flex-direction: column;
     align-items: flex-end; 
-    justify-content: center;
-    text-align: right;
     border-left: 1px solid rgba(255,255,255,0.1);
-    padding-left: 12px;
-    height: 70%;
+    padding-left: 15px;
   }
 
   .next-label {
@@ -80,26 +68,23 @@
     font-weight: 700;
     color: #888;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 2px;
   }
 
   .next-subject {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: #ffffff;
+    margin-top: 2px;
   }
 
   .next-room {
-    font-size: 11px;
+    font-size: 12px;
     color: #a0a0a0;
-    margin-top: 2px;
   }
 </style>
 </head>
 <body>
 <div class="widget-card">
-  <!-- Левая часть: Что сейчас -->
   <div class="current-lesson">
     <div class="emoji" id="emoji">⏳</div>
     <div class="lesson-info">
@@ -108,7 +93,6 @@
     </div>
   </div>
 
-  <!-- Правая часть: Что дальше -->
   <div class="next-lesson" id="next-block">
     <div class="next-label">Далее</div>
     <div class="next-subject" id="next-subject">...</div>
@@ -117,7 +101,6 @@
 </div>
 
 <script>
-// Твое актуальное расписание
 const schedule = {
   1: [
     { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Тат/Англ", room: "202/301" },
