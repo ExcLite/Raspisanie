@@ -5,35 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Убираем центрирование, текст прилипнет к верхнему левому углу */
-  body {
+  /* Заставляем страницу занять ровно 100% высоты виджета */
+  html, body {
     margin: 0;
     padding: 0; 
+    height: 100%;
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow: hidden; /* Запрещаем прокрутку */
+    overflow: hidden; 
   }
 
-  /* Карточка в стиле iOS (как в первой версии) */
+  /* Карточка растягивается на весь виджет */
   .widget-card {
     background: linear-gradient(145deg, #1c1c1e, #111111);
-    border-radius: 24px; 
-    padding: 12px 16px; /* Уменьшили отступы под 4x2 */
+    border-radius: 20px; 
+    padding: 14px 16px; 
     width: 100%;
+    height: 100%; /* Растягиваем на всю высоту */
     box-sizing: border-box;
     display: flex;
-    flex-direction: column; /* Вертикальный вид, как ты и просил */
+    flex-direction: column; 
+    justify-content: space-between; /* Равномерно распределяем контент по высоте */
     border: 1px solid #333;
   }
 
-  /* Верхняя строка (каб. 214 | урок 1) */
+  /* Верхняя строка */
   .top-label {
     font-size: 12px;
     font-weight: 600;
     color: #a0a0a0;
     display: flex;
     justify-content: space-between;
-    margin-bottom: 6px;
   }
 
   /* Эмодзи и название */
@@ -41,17 +43,16 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 6px;
   }
 
   .emoji {
-    font-size: 36px;
+    font-size: 38px;
     line-height: 1;
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
 
   .subject {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: -0.5px;
@@ -64,7 +65,6 @@
     font-size: 13px;
     font-weight: 600;
     color: #e0e0e0;
-    margin-bottom: 8px;
     text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
   }
 
@@ -91,11 +91,14 @@
     <span id="room-label">каб. ---</span>
     <span id="lesson-label">урок -</span>
   </div>
+  
   <div class="main-row">
     <div class="emoji" id="emoji">⏳</div>
     <div class="subject" id="subject">Загрузка</div>
   </div>
+  
   <div class="info" id="info"></div>
+  
   <div class="next-row" id="next-row">
     <span class="next-label">Далее:</span>
     <span id="next">...</span>
