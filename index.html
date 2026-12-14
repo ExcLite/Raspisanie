@@ -5,31 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Заставляем страницу занять ровно 100% высоты виджета */
   html, body {
     margin: 0;
     padding: 0; 
-    height: 100%;
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     overflow: hidden; 
   }
 
-  /* Карточка растягивается на весь виджет */
   .widget-card {
     background: linear-gradient(145deg, #1c1c1e, #111111);
-    border-radius: 20px; 
-    padding: 14px 16px; 
+    border-radius: 24px; 
+    padding: 16px 18px; /* Отступы внутри карточки */
     width: 100%;
-    height: 100%; /* Растягиваем на всю высоту */
+    min-height: 125px; /* ВЫСОТА КАРТОЧКИ. Меняй это число, чтобы сделать выше или ниже */
     box-sizing: border-box;
     display: flex;
     flex-direction: column; 
-    justify-content: space-between; /* Равномерно распределяем контент по высоте */
+    justify-content: space-between; /* Распределяет элементы по высоте */
     border: 1px solid #333;
   }
 
-  /* Верхняя строка */
   .top-label {
     font-size: 12px;
     font-weight: 600;
@@ -38,21 +34,21 @@
     justify-content: space-between;
   }
 
-  /* Эмодзи и название */
   .main-row {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin: 4px 0;
   }
 
   .emoji {
-    font-size: 38px;
+    font-size: 36px;
     line-height: 1;
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
 
   .subject {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: -0.5px;
@@ -60,7 +56,6 @@
     text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
   }
 
-  /* День и время */
   .info {
     font-size: 13px;
     font-weight: 600;
@@ -68,7 +63,6 @@
     text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
   }
 
-  /* Нижняя строка "Далее" */
   .next-row {
     font-size: 13px;
     font-weight: 600;
@@ -91,14 +85,11 @@
     <span id="room-label">каб. ---</span>
     <span id="lesson-label">урок -</span>
   </div>
-  
   <div class="main-row">
     <div class="emoji" id="emoji">⏳</div>
     <div class="subject" id="subject">Загрузка</div>
   </div>
-  
   <div class="info" id="info"></div>
-  
   <div class="next-row" id="next-row">
     <span class="next-label">Далее:</span>
     <span id="next">...</span>
@@ -106,7 +97,6 @@
 </div>
 
 <script>
-// Твое актуальное расписание
 const schedule = {
   1: [
     { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Тат/Англ", room: "202/301" },
