@@ -5,48 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уроки 6В</title>
 <style>
-  /* Убираем ВСЕ отступы у страницы */
+  /* Убираем прокрутку и отступы */
   body {
     margin: 0;
     padding: 0; 
     background-color: #000000; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden; /* Запрещаем скролл */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Карточка виджета прижата к верху */
+  /* Карточка прижата к верху, занимает всю высоту виджета */
   .widget-card {
     background: linear-gradient(145deg, #222222, #111111);
-    border-radius: 0 0 35px 35px; /* Скругления только снизу! */
-    padding: 15px 20px 20px 20px; /* Уменьшили отступ сверху */
+    border-radius: 0 0 25px 25px; 
+    padding: 10px 15px 12px 15px; /* Уменьшили отступы для формата 4x2 */
     width: 100%;
+    height: 100%;
     box-sizing: border-box;
     border-bottom: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
+  /* Верхняя строка (каб. 214 | урок 1) */
   .top-label {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     color: #a0a0a0;
-    margin-bottom: 8px; /* Чуть ближе к тексту */
     display: flex;
     justify-content: space-between;
   }
 
+  /* Эмодзи и название */
   .main-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 5px;
+    gap: 10px;
+    margin: 2px 0;
   }
 
   .emoji {
-    font-size: 44px;
+    font-size: 34px; /* Уменьшили под 4x2 */
     line-height: 1;
     filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
   }
 
   .subject {
-    font-size: 34px;
+    font-size: 28px; /* Уменьшили под 4x2 */
     font-weight: 900;
     color: #ffffff;
     letter-spacing: -0.5px;
@@ -54,21 +63,24 @@
     text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
   }
 
+  /* День и время */
   .info {
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
     color: #e0e0e0;
-    margin-bottom: 12px;
     text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
   }
 
+  /* Нижняя строка "Далее" */
   .next-row {
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 600;
     color: #ffffff;
     display: flex;
     align-items: center;
     gap: 5px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 5px;
   }
 
   .next-label {
@@ -82,11 +94,14 @@
     <span id="room-label">каб. ---</span>
     <span id="lesson-label">урок -</span>
   </div>
+  
   <div class="main-row">
     <div class="emoji" id="emoji">⏳</div>
     <div class="subject" id="subject">Загрузка</div>
   </div>
+  
   <div class="info" id="info"></div>
+  
   <div class="next-row" id="next-row">
     <span class="next-label">Далее:</span>
     <span id="next">...</span>
@@ -94,11 +109,11 @@
 </div>
 
 <script>
-// Твое расписание С КАБИНЕТАМИ
+// Твое НОВОЕ расписание (с отменами и актуальными уроками)
 const schedule = {
   1: [
-    { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Англ/Тат", room: "301/202" },
-    { start: "09:20", end: "10:00", emoji: "📐", name: "Математика", room: "217" },
+    { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Тат/Англ", room: "202/301" },
+    { start: "09:20", end: "10:00", emoji: "🎵", name: "Музыка", room: "акт.зал" },
     { start: "10:15", end: "10:55", emoji: "✍️", name: "Русский", room: "313" },
     { start: "11:15", end: "11:55", emoji: "🛠️", name: "Труд", room: "310/221" },
     { start: "12:15", end: "12:55", emoji: "✍️", name: "Русский", room: "313" },
@@ -106,18 +121,18 @@ const schedule = {
   ],
   2: [
     { start: "08:30", end: "09:10", emoji: "🛠️", name: "Труд", room: "310/221" },
-    { start: "09:20", end: "10:00", emoji: "🇬🇧", name: "Англ/Тат", room: "301/202" },
-    { start: "10:15", end: "10:55", emoji: "📚", name: "Литература", room: "313" },
-    { start: "11:15", end: "11:55", emoji: "📐", name: "Математика", room: "217" },
-    { start: "12:15", end: "12:55", emoji: "✍️", name: "Русский", room: "313" }
+    { start: "09:20", end: "10:00", emoji: "🇬🇧", name: "Тат/Англ", room: "202/301" },
+    { start: "10:15", end: "10:55", emoji: "✍️", name: "Русский", room: "313" },
+    { start: "11:15", end: "11:55", emoji: "📚", name: "Литература", room: "313" },
+    { start: "12:15", end: "12:55", emoji: "❌", name: "Отменен", room: "-" }
   ],
   3: [
     { start: "08:30", end: "09:10", emoji: "🇬🇧", name: "Англ/Родной", room: "312/202" },
     { start: "09:20", end: "10:00", emoji: "📐", name: "Математика", room: "217" },
     { start: "10:15", end: "10:55", emoji: "✍️", name: "Русский", room: "313" },
     { start: "11:15", end: "11:55", emoji: "🏛️", name: "История", room: "214" },
-    { start: "12:15", end: "12:55", emoji: "✍️", name: "Русский", room: "313" },
-    { start: "13:05", end: "13:45", emoji: "📚", name: "Литература", room: "313" }
+    { start: "12:15", end: "12:55", emoji: "📚", name: "Литература", room: "313" },
+    { start: "13:05", end: "13:45", emoji: "✍️", name: "Русский", room: "313" }
   ],
   4: [
     { start: "08:30", end: "09:10", emoji: "🌿", name: "Биология", room: "306" },
@@ -125,14 +140,14 @@ const schedule = {
     { start: "10:15", end: "10:55", emoji: "📐", name: "Математика", room: "217" },
     { start: "11:15", end: "11:55", emoji: "📐", name: "Математика", room: "217" },
     { start: "12:15", end: "12:55", emoji: "✍️", name: "Русский", room: "313" },
-    { start: "13:05", end: "13:45", emoji: "🇬🇧", name: "Англ/Тат", room: "301/202" }
+    { start: "13:05", end: "13:45", emoji: "🇬🇧", name: "Тат/Англ", room: "202/301" }
   ],
   5: [
     { start: "08:30", end: "09:10", emoji: "🏛️", name: "История", room: "221" },
     { start: "09:20", end: "10:00", emoji: "📐", name: "Математика", room: "217" },
     { start: "10:15", end: "10:55", emoji: "⚽", name: "Физ-ра", room: "бол. с/з" },
     { start: "11:15", end: "11:55", emoji: "🇬🇧", name: "Англ/Род.лит", room: "312/202" },
-    { start: "12:15", end: "12:55", emoji: "✍️", name: "Русский", room: "313" }
+    { start: "12:15", end: "12:55", emoji: "🎵", name: "Музыка", room: "акт.зал" }
   ],
   6: [
     { start: "08:30", end: "09:10", emoji: "✍️", name: "Русский", room: "313" },
